@@ -18,7 +18,8 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const STORAGE_KEY = "csync_theme";
+const STORAGE_KEY = "strata_theme";
+const LEGACY_STORAGE_KEY = "csync_theme";
 
 function applyThemeToDocument(mode: ThemeMode) {
   if (typeof document === "undefined") return;
@@ -36,7 +37,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         applyThemeToDocument(q);
         return;
       }
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved =
+        localStorage.getItem(STORAGE_KEY) ??
+        localStorage.getItem(LEGACY_STORAGE_KEY);
       if (saved === "light" || saved === "dark") {
         setThemeState(saved);
         applyThemeToDocument(saved);

@@ -18,11 +18,11 @@ export function TelemetryHeader({ metrics, isLoading }: TelemetryHeaderProps) {
         {[0, 1, 2, 3].map((slot) => (
           <div
             key={slot}
-            className="h-[112px] rounded-[12px] bg-card p-5 shadow-card"
+            className="chamfer-card h-[116px] border border-hairline bg-card p-5"
           >
-            <div className="h-3.5 w-28 rounded-[4px] bg-raised" />
-            <div className="mt-3 h-7 w-36 rounded-[4px] bg-raised" />
-            <div className="mt-3 h-3 w-32 rounded-[4px] bg-raised" />
+            <div className="h-3.5 w-28 bg-raised" />
+            <div className="mt-3 h-7 w-36 bg-raised" />
+            <div className="mt-3 h-3 w-32 bg-raised" />
           </div>
         ))}
       </section>
@@ -37,17 +37,17 @@ export function TelemetryHeader({ metrics, isLoading }: TelemetryHeaderProps) {
       className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
       data-entrance="kpi"
     >
-      <div className="rounded-[12px] bg-card p-5 shadow-card">
-        <p className="text-[13px] leading-5 text-ink-secondary">
+      <div className="chamfer-card border border-hairline bg-card p-5">
+        <p className="font-mono text-[12px] leading-4 text-ink-secondary">
           Daily production
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-[28px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
+        <div className="mt-2.5 flex items-baseline gap-2">
+          <span className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
             {formatBpd(metrics.totalDailyProductionBpd)}
           </span>
           <span className="font-mono text-[12px] text-ink-muted">bpd</span>
         </div>
-        <p className="mt-2.5 font-mono text-[12px] leading-4 text-ink-muted tabular-nums">
+        <p className="mt-3 font-mono text-[11px] leading-4 text-ink-muted tabular-nums">
           <span className={prodPositive ? "text-positive" : "text-negative"}>
             {formatSignedPct(metrics.productionDeltaPct)}
           </span>{" "}
@@ -55,19 +55,19 @@ export function TelemetryHeader({ metrics, isLoading }: TelemetryHeaderProps) {
         </p>
       </div>
 
-      <div className="rounded-[12px] bg-card p-5 shadow-card">
-        <p className="text-[13px] leading-5 text-ink-secondary">
+      <div className="chamfer-card border border-hairline bg-card p-5">
+        <p className="font-mono text-[12px] leading-4 text-ink-secondary">
           Transition progress
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-[28px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
+        <div className="mt-2.5 flex items-baseline gap-2">
+          <span className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
             {metrics.overallTransitionPct}%
           </span>
-          <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+          <span className="font-mono text-[11px] text-ink-muted tabular-nums">
             {metrics.activeAssetCount} of {metrics.totalAssetCount} operational
           </span>
         </div>
-        <p className="mt-2.5 font-mono text-[12px] leading-4 text-ink-muted tabular-nums">
+        <p className="mt-3 font-mono text-[11px] leading-4 text-ink-muted tabular-nums">
           <span className="text-positive">
             {formatSignedPct(metrics.transitionDeltaPct)}
           </span>{" "}
@@ -75,33 +75,33 @@ export function TelemetryHeader({ metrics, isLoading }: TelemetryHeaderProps) {
         </p>
       </div>
 
-      <div className="rounded-[12px] bg-card p-5 shadow-card">
-        <p className="text-[13px] leading-5 text-ink-secondary">
+      <div className="chamfer-card border border-hairline bg-card p-5">
+        <p className="font-mono text-[12px] leading-4 text-ink-secondary">
           HSE incident-free
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-[28px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
+        <div className="mt-2.5 flex items-baseline gap-2">
+          <span className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
             {metrics.consortiumHseIncidentFreeDays}
           </span>
           <span className="font-mono text-[12px] text-ink-muted">days</span>
         </div>
-        <p className="mt-2.5 flex items-center gap-1.5 font-mono text-[12px] leading-4 text-ink-muted">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-positive" />
+        <p className="mt-3 flex items-center gap-1.5 font-mono text-[11px] leading-4 text-ink-muted">
+          <span className="inline-block h-1.5 w-1.5 bg-positive" />
           <span>Consortium continuous streak</span>
         </p>
       </div>
 
-      <div className="rounded-[12px] bg-card p-5 shadow-card">
-        <p className="text-[13px] leading-5 text-ink-secondary">
+      <div className="chamfer-card border border-hairline bg-card p-5">
+        <p className="font-mono text-[12px] leading-4 text-ink-secondary">
           Gas utilization
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-[28px] leading-none font-medium tracking-[-0.02em] text-accent tabular-nums">
+        <div className="mt-2.5 flex items-baseline gap-2">
+          <span className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-accent tabular-nums">
             {formatPct(metrics.avgGasUtilizationPct)}
           </span>
           <span className="font-mono text-[12px] text-ink-muted">avg</span>
         </div>
-        <p className="mt-2.5 font-mono text-[12px] leading-4 text-ink-muted tabular-nums">
+        <p className="mt-3 font-mono text-[11px] leading-4 text-ink-muted tabular-nums">
           <span className="text-positive">
             {formatSignedPct(metrics.gasUtilizationDeltaPct)}
           </span>{" "}

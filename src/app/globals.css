@@ -5,125 +5,101 @@
   color-scheme: dark;
   --ease-out-craft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --bg-canvas: #141415;
-  --bg-panel: #0f0f10;
-  --bg-card: #19191b;
-  --bg-raised: #232325;
-  --hairline: rgba(237, 237, 237, 0.08);
-  --hairline-strong: rgba(237, 237, 237, 0.14);
+  --bg-canvas: #141414;
+  --bg-panel: #111111;
+  --bg-card: #181818;
+  --bg-raised: #222222;
+  --hairline: rgba(244, 244, 242, 0.1);
+  --hairline-strong: rgba(244, 244, 242, 0.18);
 
-  --ink-primary: #ededed;
-  --ink-secondary: #a1a1a6;
-  --ink-muted: #85858b;
+  --ink-primary: #f4f4f2;
+  --ink-secondary: #b0b0ac;
+  --ink-muted: #848480;
 
-  --accent: #f59e0b;
-  --positive: #4cc38a;
-  --negative: #e5484d;
+  --accent: #e64a2e;
+  --accent-ink: #141414;
+  --positive: #10b981;
+  --negative: #ef4444;
 
-  /* Left + bottom directional card shadow (no outer grey border) */
-  --card-shadow: -3px 5px 14px rgba(0, 0, 0, 0.45), -1px 2px 4px rgba(0, 0, 0, 0.32);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-
-  /* Colored liquid glass nav bar (deep coastal slate-teal into warm amber hint) */
-  --nav-glass-bg: linear-gradient(
-    110deg,
-    rgba(16, 40, 50, 0.74) 0%,
-    rgba(21, 25, 31, 0.78) 58%,
-    rgba(46, 33, 18, 0.72) 100%
-  );
-  --nav-glass-border: rgba(255, 255, 255, 0.1);
-  --nav-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-  --nav-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   /* Survey map palette */
-  --map-sea: #0e0f11;
-  --map-land: #1b1b1f;
-  --map-coast: #3b3b44;
-  --map-river: #0e0f11;
-  --map-grid: rgba(237, 237, 237, 0.05);
-  --map-shelf: rgba(237, 237, 237, 0.08);
-  --map-trunkline: rgba(237, 237, 237, 0.15);
-  --map-region-text: rgba(237, 237, 237, 0.24);
-  --map-sea-text: rgba(237, 237, 237, 0.18);
-  --map-axis-text: rgba(237, 237, 237, 0.36);
-  --map-lease-fill: rgba(237, 237, 237, 0.02);
-  --map-lease-hover-fill: rgba(237, 237, 237, 0.05);
-  --map-lease-selected-fill: rgba(245, 158, 11, 0.11);
-  --map-lease-stroke: rgba(237, 237, 237, 0.09);
-  --map-lease-hover-stroke: rgba(237, 237, 237, 0.24);
-  --map-node-core-bg: #141415;
-  --map-tag-bg: #141415;
-  --map-tag-selected-bg: #232325;
-  --map-tag-border: rgba(237, 237, 237, 0.12);
-  --map-tag-text: #a1a1a6;
-  --map-tag-selected-text: #ededed;
-  --grid-backdrop-line: rgba(237, 237, 237, 0.03);
+  --map-sea: #0e0e0e;
+  --map-land: #1a1a1a;
+  --map-coast: #3a3a38;
+  --map-river: #0e0e0e;
+  --map-grid: rgba(244, 244, 242, 0.055);
+  --map-shelf: rgba(244, 244, 242, 0.09);
+  --map-trunkline: rgba(244, 244, 242, 0.16);
+  --map-region-text: rgba(244, 244, 242, 0.26);
+  --map-sea-text: rgba(244, 244, 242, 0.18);
+  --map-axis-text: rgba(244, 244, 242, 0.38);
+  --map-lease-fill: rgba(244, 244, 242, 0.02);
+  --map-lease-hover-fill: rgba(244, 244, 242, 0.055);
+  --map-lease-selected-fill: rgba(230, 74, 46, 0.14);
+  --map-lease-stroke: rgba(244, 244, 242, 0.1);
+  --map-lease-hover-stroke: rgba(244, 244, 242, 0.28);
+  --map-node-core-bg: #141414;
+  --map-tag-bg: #141414;
+  --map-tag-selected-bg: #222222;
+  --map-tag-border: rgba(244, 244, 242, 0.14);
+  --map-tag-text: #b0b0ac;
+  --map-tag-selected-text: #f4f4f2;
+  --grid-backdrop-line: rgba(244, 244, 242, 0.04);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-canvas: #f2f4f6;
-  --bg-panel: #f7f8fa;
+  --bg-canvas: #f4f4f2;
+  --bg-panel: #eaeae7;
   --bg-card: #ffffff;
-  --bg-raised: #eceff3;
-  --hairline: rgba(17, 24, 39, 0.08);
-  --hairline-strong: rgba(17, 24, 39, 0.16);
+  --bg-raised: #e6e6e3;
+  --hairline: rgba(20, 20, 20, 0.1);
+  --hairline-strong: rgba(20, 20, 20, 0.2);
 
-  --ink-primary: #14171a;
-  --ink-secondary: #48505a;
-  --ink-muted: #646d78;
+  --ink-primary: #141414;
+  --ink-secondary: #4a4a47;
+  --ink-muted: #686863;
 
-  /* Darkened amber & emerald for >4.5:1 contrast on #ffffff and #f2f4f6 */
-  --accent: #b45309;
-  --positive: #15803d;
+  /* Darkened Signal Vermilion & Emerald for >4.5:1 text contrast on light surfaces */
+  --accent: #c2381f;
+  --accent-ink: #f4f4f2;
+  --positive: #047857;
   --negative: #dc2626;
 
-  /* Crisp neutral left + bottom directional card shadow */
-  --card-shadow: -3px 5px 14px rgba(15, 23, 42, 0.08), -1px 2px 4px rgba(15, 23, 42, 0.05);
   --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  /* Colored liquid glass nav bar (frosted coastal aqua-slate into warm amber mist) */
-  --nav-glass-bg: linear-gradient(
-    110deg,
-    rgba(214, 236, 242, 0.78) 0%,
-    rgba(244, 247, 250, 0.82) 58%,
-    rgba(253, 237, 212, 0.78) 100%
-  );
-  --nav-glass-border: rgba(15, 23, 42, 0.09);
-  --nav-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  --nav-glass-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-
-  /* Survey map palette — daylight nautical chart */
-  --map-sea: #e5ebf1;
-  --map-land: #f8f9fa;
-  --map-coast: #aeb8c4;
-  --map-river: #dbe3ec;
-  --map-grid: rgba(17, 24, 39, 0.055);
-  --map-shelf: rgba(17, 24, 39, 0.12);
-  --map-trunkline: rgba(17, 24, 39, 0.22);
-  --map-region-text: rgba(17, 24, 39, 0.34);
-  --map-sea-text: rgba(17, 24, 39, 0.28);
-  --map-axis-text: rgba(17, 24, 39, 0.48);
-  --map-lease-fill: rgba(17, 24, 39, 0.025);
-  --map-lease-hover-fill: rgba(17, 24, 39, 0.06);
-  --map-lease-selected-fill: rgba(180, 83, 9, 0.11);
-  --map-lease-stroke: rgba(17, 24, 39, 0.13);
-  --map-lease-hover-stroke: rgba(17, 24, 39, 0.3);
+  /* Survey map palette */
+  --map-sea: #e5e5e2;
+  --map-land: #f8f8f6;
+  --map-coast: #aaaa9f;
+  --map-river: #dcdcd8;
+  --map-grid: rgba(20, 20, 20, 0.06);
+  --map-shelf: rgba(20, 20, 20, 0.12);
+  --map-trunkline: rgba(20, 20, 20, 0.22);
+  --map-region-text: rgba(20, 20, 20, 0.34);
+  --map-sea-text: rgba(20, 20, 20, 0.28);
+  --map-axis-text: rgba(20, 20, 20, 0.48);
+  --map-lease-fill: rgba(20, 20, 20, 0.025);
+  --map-lease-hover-fill: rgba(20, 20, 20, 0.06);
+  --map-lease-selected-fill: rgba(194, 56, 31, 0.12);
+  --map-lease-stroke: rgba(20, 20, 20, 0.14);
+  --map-lease-hover-stroke: rgba(20, 20, 20, 0.32);
   --map-node-core-bg: #ffffff;
   --map-tag-bg: #ffffff;
-  --map-tag-selected-bg: #14171a;
-  --map-tag-border: rgba(17, 24, 39, 0.16);
-  --map-tag-text: #48505a;
-  --map-tag-selected-text: #ffffff;
-  --grid-backdrop-line: rgba(17, 24, 39, 0.045);
+  --map-tag-selected-bg: #141414;
+  --map-tag-border: rgba(20, 20, 20, 0.18);
+  --map-tag-text: #4a4a47;
+  --map-tag-selected-text: #f4f4f2;
+  --grid-backdrop-line: rgba(20, 20, 20, 0.055);
 }
 
 @theme inline {
-  --font-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-chakra-petch), var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-fauna: var(--font-fauna), var(--font-chakra-petch), sans-serif;
 
   --color-canvas: var(--bg-canvas);
   --color-panel: var(--bg-panel);
@@ -139,6 +115,12 @@
   --color-accent: var(--accent);
   --color-positive: var(--positive);
   --color-negative: var(--negative);
+
+  --color-vermilion: #e64a2e;
+  --color-concrete: #f4f4f2;
+  --color-concrete-muted: #d4d4d2;
+  --color-carbon: #141414;
+  --color-carbon-card: #181818;
 }
 
 html,
@@ -151,23 +133,94 @@ body {
   transition: background-color 180ms var(--ease-out-craft), color 180ms var(--ease-out-craft);
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-fauna {
+  font-family: var(--font-fauna);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.shadow-card {
-  box-shadow: var(--card-shadow), var(--card-highlight);
+/* Brutalist Industrial Chamfer & Cutout Utilities */
+.hero-vermilion-cutout {
+  clip-path: polygon(
+    28% 0%,
+    100% 0%,
+    100% 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 34%
+  );
 }
 
-.nav-liquid-glass {
-  background: var(--nav-glass-bg);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border-bottom: 1px solid var(--nav-glass-border);
-  box-shadow: var(--nav-glass-highlight), var(--nav-glass-shadow);
+.chamfer-card {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
 }
 
-/* Subtle survey grid for login backdrop */
+.chamfer-panel {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    0 100%
+  );
+}
+
+.chamfer-btn {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%
+  );
+}
+
+.notched-panel {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.chamfer-band-top-right {
+  clip-path: polygon(
+    0 0,
+    calc(36% - 20px) 0,
+    36% 20px,
+    100% 20px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.chamfer-footer-top {
+  clip-path: polygon(
+    0 0,
+    calc(36% - 24px) 0,
+    36% 24px,
+    100% 24px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Subtle architectural survey grid */
 .survey-grid-bg {
   background-image:
     linear-gradient(to right, var(--grid-backdrop-line) 1px, transparent 1px),
@@ -175,10 +228,15 @@ body {
   background-size: 48px 48px;
 }
 
+.industrial-topbar {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--hairline);
+}
+
 @keyframes enterRise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -187,5 +245,5 @@ body {
 }
 
 .animate-enter {
-  animation: enterRise 300ms var(--ease-out-craft) both;
+  animation: enterRise 320ms var(--ease-out-craft) both;
 }

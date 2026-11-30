@@ -171,14 +171,14 @@ export function NigerDeltaMap({
     <section
       ref={containerRef}
       aria-label="Niger Delta OML GIS viewport"
-      className="flex flex-col overflow-hidden rounded-[16px] bg-card shadow-card"
+      className="chamfer-panel flex flex-col overflow-hidden border border-hairline bg-card"
       data-entrance="map"
     >
       {/* Map Controls Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 pr-2 text-[13px] font-medium text-ink-primary">
-            <Compass size={16} strokeWidth={1.5} className="text-ink-muted" />
+          <div className="flex items-center gap-2 pr-2 font-display text-[14px] font-medium tracking-[-0.01em] text-ink-primary uppercase">
+            <Compass size={16} strokeWidth={1.5} className="text-accent" />
             <span>Niger Delta basin</span>
           </div>
 
@@ -193,7 +193,7 @@ export function NigerDeltaMap({
             onChange={(e) =>
               onPartnerFilterChange(e.target.value as PartnerFilter)
             }
-            className="h-8 rounded-[8px] border border-hairline bg-raised px-2.5 text-[12px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
+            className="h-8 border border-hairline bg-raised px-2.5 font-mono text-[11px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
           >
             {PARTNERS.map((partner) => (
               <option key={partner} value={partner} className="bg-panel">
@@ -211,7 +211,7 @@ export function NigerDeltaMap({
             onChange={(e) =>
               onStatusFilterChange(e.target.value as StatusFilter)
             }
-            className="h-8 rounded-[8px] border border-hairline bg-raised px-2.5 text-[12px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
+            className="h-8 border border-hairline bg-raised px-2.5 font-mono text-[11px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
           >
             {STATUSES.map((status) => (
               <option key={status} value={status} className="bg-panel">
@@ -228,7 +228,7 @@ export function NigerDeltaMap({
             <button
               type="button"
               onClick={onResetFilters}
-              className="h-8 rounded-[8px] px-2.5 text-[12px] text-ink-secondary transition-colors duration-150 hover:bg-raised hover:text-ink-primary"
+              className="h-8 border border-hairline px-2.5 font-mono text-[11px] text-ink-secondary transition-colors duration-150 hover:bg-raised hover:text-ink-primary"
             >
               Clear ({assets.length}/{allAssetsCount})
             </button>
@@ -240,7 +240,7 @@ export function NigerDeltaMap({
             type="button"
             onClick={handleZoomOut}
             aria-label="Zoom out map"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-hairline bg-raised text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
+            className="flex h-8 w-8 items-center justify-center border border-hairline bg-raised text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
           >
             <Minus size={16} strokeWidth={1.5} />
           </button>
@@ -248,7 +248,7 @@ export function NigerDeltaMap({
             type="button"
             onClick={handleZoomIn}
             aria-label="Zoom in map"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-hairline bg-raised text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
+            className="flex h-8 w-8 items-center justify-center border border-hairline bg-raised text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
           >
             <Plus size={16} strokeWidth={1.5} />
           </button>
@@ -257,10 +257,10 @@ export function NigerDeltaMap({
             onClick={handleResetView}
             aria-label="Reset map view"
             title="Reset view"
-            className="flex h-8 items-center gap-1.5 rounded-[8px] border border-hairline bg-raised px-2.5 text-[12px] text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
+            className="flex h-8 items-center gap-1.5 border border-hairline bg-raised px-2.5 font-mono text-[11px] text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
-            <span>Reset</span>
+            <span>RESET</span>
           </button>
         </div>
       </div>
@@ -555,24 +555,24 @@ export function NigerDeltaMap({
         </svg>
 
         {/* Bottom-left Map Legend */}
-        <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-4 rounded-[8px] bg-panel/95 px-3 py-2 text-[12px] text-ink-secondary shadow-card">
+        <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-4 border border-hairline bg-panel/95 px-3 py-2 font-mono text-[11px] text-ink-secondary">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-positive" />
+            <span className="h-2 w-2 bg-positive" />
             <span>Operational</span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-accent" />
+            <span className="h-2 w-2 bg-accent" />
             <span>Transitioning</span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-ink-muted" />
+            <span className="h-2 w-2 bg-ink-muted" />
             <span>Audit pending</span>
           </span>
         </div>
 
         {/* Top-right Quiet Telemetry Readout on Hover (hidden when drawer is open) */}
         {!isDrawerOpen && activeInspectionAsset && (
-          <div className="pointer-events-none absolute top-3 right-3 hidden max-w-[260px] rounded-[10px] bg-panel/95 px-3.5 py-2.5 shadow-card sm:block">
+          <div className="pointer-events-none absolute top-3 right-3 hidden max-w-[260px] border border-hairline bg-panel/95 px-3.5 py-2.5 sm:block">
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-[12px] font-medium text-ink-primary">
                 {activeInspectionAsset.code}

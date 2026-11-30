@@ -33,15 +33,15 @@ export function AssetIndexList({
   return (
     <aside
       aria-label="OML lease directory"
-      className="flex h-full flex-col rounded-[16px] bg-card shadow-card"
+      className="chamfer-card flex h-full flex-col border border-hairline bg-card"
       data-entrance="directory"
     >
       <div className="border-b border-hairline p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[14px] font-medium text-ink-primary">
+          <h2 className="font-display text-[15px] font-medium tracking-[-0.01em] text-ink-primary uppercase">
             Lease directory
           </h2>
-          <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+          <span className="font-mono text-[11px] text-ink-muted tabular-nums">
             {assets.length} leases
           </span>
         </div>
@@ -58,14 +58,14 @@ export function AssetIndexList({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search"
             aria-label="Search OML leases"
-            className="h-9 w-full rounded-[8px] border border-hairline bg-raised pr-3 pl-9 text-[13px] text-ink-primary placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
+            className="h-9 w-full border border-hairline bg-raised pr-3 pl-9 font-mono text-[12px] text-ink-primary placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
           />
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto p-2">
         {assets.length === 0 ? (
-          <div className="px-3 py-8 text-center text-[13px] text-ink-muted">
+          <div className="px-3 py-8 text-center font-mono text-[12px] text-ink-muted">
             No leases match the active filter
           </div>
         ) : (
@@ -77,23 +77,23 @@ export function AssetIndexList({
                   <button
                     type="button"
                     onClick={() => onSelectAsset(asset.id)}
-                    className={`flex w-full items-center justify-between gap-3 rounded-[8px] px-3 py-2.5 text-left transition-colors duration-150 ${
+                    className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors duration-150 ${
                       isSelected
-                        ? "border border-hairline-strong bg-raised shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                        ? "border border-accent bg-raised"
                         : "border border-transparent hover:bg-raised/60"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${getStatusDotClass(
+                          className={`h-1.5 w-1.5 shrink-0 ${getStatusDotClass(
                             asset.status
                           )}`}
                         />
                         <span className="font-mono text-[12px] font-medium text-ink-primary tabular-nums">
                           {asset.code}
                         </span>
-                        <span className="truncate text-[12px] text-ink-muted">
+                        <span className="truncate font-mono text-[11px] text-ink-muted">
                           {asset.leadPartner}
                         </span>
                       </div>
@@ -106,7 +106,7 @@ export function AssetIndexList({
                       <div className="font-mono text-[12px] font-medium text-ink-primary tabular-nums">
                         {formatBpd(asset.dailyProductionBpd)}
                       </div>
-                      <div className="font-mono text-[11px] text-ink-muted">
+                      <div className="font-mono text-[10px] text-ink-muted">
                         bpd
                       </div>
                     </div>

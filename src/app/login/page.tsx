@@ -1,9 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, KeyRound, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Mail, ShieldCheck } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { StrataLogo } from "@/components/StrataLogo";
 import type { ConsortiumPartner } from "@/types/oml";
 
 const CONSORTIUM_PARTNERS: ConsortiumPartner[] = [
@@ -57,7 +59,7 @@ export default function LoginPage() {
     setIsSubmitting(true);
     try {
       sessionStorage.setItem(
-        "csync_session",
+        "strata_session",
         JSON.stringify({
           partner,
           email: trimmedEmail,
@@ -73,56 +75,49 @@ export default function LoginPage() {
 
   return (
     <main className="relative flex min-h-screen flex-col justify-between bg-canvas survey-grid-bg">
-      <header className="nav-liquid-glass sticky top-0 z-30">
-        <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-6">
+      <header className="industrial-topbar sticky top-0 z-30">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-hairline-strong bg-card">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect
-                  x="1.5"
-                  y="1.5"
-                  width="11"
-                  height="11"
-                  rx="2"
-                  stroke="var(--ink-primary)"
-                  strokeWidth="1.4"
-                />
-                <circle cx="7" cy="7" r="2" fill="var(--accent)" />
-              </svg>
-            </div>
-            <span className="text-[16px] font-medium tracking-tight text-ink-primary">
-              C-Sync
+            <StrataLogo variant="default" size="sm" href="/" />
+            <span className="hidden text-hairline-strong sm:inline">/</span>
+            <span className="hidden font-mono text-[11px] text-ink-secondary sm:inline">
+              Renaissance Africa Energy
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 font-mono text-[12px] text-ink-secondary tabular-nums sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-positive" />
-              <span>Niger Delta grid · 12 active leases</span>
+            <div className="hidden items-center gap-2 font-mono text-[11px] text-ink-secondary tabular-nums sm:flex">
+              <span className="h-1.5 w-1.5 bg-positive" />
+              <span>NIGER DELTA GRID // 12 MONITORED LEASES</span>
             </div>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <section className="mx-auto my-auto w-full max-w-[420px] px-6 py-12">
-        <div className="rounded-[16px] bg-card p-6 shadow-card">
-          <div className="mb-6">
-            <div className="mb-2 flex items-center gap-2 font-mono text-[12px] text-ink-muted">
-              <span>Renaissance Africa Energy</span>
+      <section className="mx-auto my-auto w-full max-w-[440px] px-4 py-12 sm:px-6">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted transition-colors duration-150 hover:text-ink-primary"
+          >
+            <ArrowLeft size={14} strokeWidth={1.5} />
+            <span>RETURN TO OVERVIEW</span>
+          </Link>
+        </div>
+
+        <div className="chamfer-panel border border-hairline-strong bg-card p-6 sm:p-8">
+          <div className="mb-6 border-b border-hairline pb-5">
+            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-accent">
+              <span>RENAISSANCE AFRICA ENERGY</span>
+              <span className="tabular-nums">GATEKEEPER // 01</span>
             </div>
-            <h1 className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] text-ink-primary">
-              Partner access
+            <h1 className="font-display text-[28px] leading-[1.08] font-medium tracking-[-0.02em] text-ink-primary uppercase">
+              PARTNER ACCESS
             </h1>
-            <p className="mt-2 text-[14px] leading-5 text-ink-secondary">
-              Sign in with your consortium partner credentials to open asset
-              transition telemetry and OML handover records.
+            <p className="mt-2 font-mono text-[12px] leading-5 text-ink-secondary">
+              Authenticate with consortium partner credentials to open OML
+              telemetry and handover records.
             </p>
           </div>
 
@@ -130,7 +125,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="partner-select"
-                className="mb-1.5 block text-[13px] text-ink-secondary"
+                className="mb-1.5 block font-mono text-[11px] text-ink-secondary"
               >
                 Consortium partner
               </label>
@@ -140,10 +135,14 @@ export default function LoginPage() {
                 onChange={(e) =>
                   handlePartnerChange(e.target.value as ConsortiumPartner)
                 }
-                className="h-10 w-full rounded-[8px] border border-hairline-strong bg-raised px-3 text-[14px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
+                className="h-10 w-full border border-hairline-strong bg-raised px-3 font-mono text-[13px] text-ink-primary outline-none transition-colors duration-150 focus:border-accent"
               >
                 {CONSORTIUM_PARTNERS.map((item) => (
-                  <option key={item} value={item} className="bg-panel text-ink-primary">
+                  <option
+                    key={item}
+                    value={item}
+                    className="bg-panel text-ink-primary"
+                  >
                     {item}
                   </option>
                 ))}
@@ -153,7 +152,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="partner-email"
-                className="mb-1.5 block text-[13px] text-ink-secondary"
+                className="mb-1.5 block font-mono text-[11px] text-ink-secondary"
               >
                 Work email
               </label>
@@ -173,7 +172,7 @@ export default function LoginPage() {
                   }}
                   placeholder="name@partner.com"
                   autoComplete="email"
-                  className="h-10 w-full rounded-[8px] border border-hairline-strong bg-raised pr-3 pl-9 text-[14px] text-ink-primary placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
+                  className="h-10 w-full border border-hairline-strong bg-raised pr-3 pl-9 font-mono text-[13px] text-ink-primary placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
                 />
               </div>
             </div>
@@ -182,11 +181,11 @@ export default function LoginPage() {
               <div className="mb-1.5 flex items-center justify-between">
                 <label
                   htmlFor="access-code"
-                  className="block text-[13px] text-ink-secondary"
+                  className="block font-mono text-[11px] text-ink-secondary"
                 >
                   Partner access code
                 </label>
-                <span className="font-mono text-[12px] text-ink-muted">
+                <span className="font-mono text-[11px] text-ink-muted">
                   Demo: {DEMO_ACCESS_CODE}
                 </span>
               </div>
@@ -206,7 +205,7 @@ export default function LoginPage() {
                   }}
                   placeholder="Enter access code"
                   autoComplete="current-password"
-                  className="h-10 w-full rounded-[8px] border border-hairline-strong bg-raised pr-3 pl-9 font-mono text-[14px] text-ink-primary placeholder:font-sans placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
+                  className="h-10 w-full border border-hairline-strong bg-raised pr-3 pl-9 font-mono text-[13px] text-ink-primary placeholder:font-sans placeholder:text-ink-muted outline-none transition-colors duration-150 focus:border-accent"
                 />
               </div>
             </div>
@@ -214,7 +213,7 @@ export default function LoginPage() {
             {error && (
               <p
                 role="alert"
-                className="rounded-[8px] border border-negative/30 bg-negative/10 px-3 py-2 text-[13px] text-negative"
+                className="border border-negative/40 bg-negative/10 px-3 py-2 font-mono text-[12px] text-negative"
               >
                 {error}
               </p>
@@ -223,26 +222,34 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-ink-primary px-4 text-[14px] font-medium text-canvas transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+              className="chamfer-btn mt-2 flex h-11 w-full items-center justify-center gap-2 bg-vermilion px-4 font-mono text-[12px] font-medium tracking-[0.04em] text-carbon uppercase transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
             >
-              <span>{isSubmitting ? "Opening console" : "Sign in"}</span>
+              <span>
+                {isSubmitting ? "OPENING COMMAND CENTER" : "ENTER COMMAND CENTER"}
+              </span>
               <ArrowRight size={16} strokeWidth={1.5} />
             </button>
           </form>
 
-          <div className="mt-5 flex items-center gap-2 border-t border-hairline pt-4 text-[12px] text-ink-muted">
-            <ShieldCheck size={16} strokeWidth={1.5} className="shrink-0 text-ink-muted" />
+          <div className="mt-5 flex items-center gap-2 border-t border-hairline pt-4 font-mono text-[11px] text-ink-muted">
+            <ShieldCheck
+              size={16}
+              strokeWidth={1.5}
+              className="shrink-0 text-ink-muted"
+            />
             <span>
-              Consortium read-only telemetry session for SPDC onshore and swamp
+              Read-only consortium telemetry session for SPDC onshore and swamp
               asset handover
             </span>
           </div>
         </div>
       </section>
 
-      <footer className="mx-auto flex w-full max-w-[1120px] items-center justify-between px-6 pb-6 text-[12px] text-ink-muted">
-        <span>Renaissance Africa Energy Consortium</span>
-        <span className="font-mono tabular-nums">4.40°N–5.90°N · 5.15°E–7.30°E</span>
+      <footer className="border-t border-hairline bg-panel">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-4 font-mono text-[11px] text-ink-muted sm:px-6">
+          <span>STRATA // RENAISSANCE AFRICA ENERGY</span>
+          <span className="tabular-nums">4.40°N–5.90°N · 5.15°E–7.30°E</span>
+        </div>
       </footer>
     </main>
   );

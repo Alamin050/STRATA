@@ -172,17 +172,17 @@ export function AssetDetailsPanel({
                     {asset.code}
                   </span>
                   <span
-                    className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 font-mono text-[11px] ${getStatusTextClass(
+                    className={`inline-flex items-center border px-2 py-0.5 font-mono text-[11px] ${getStatusTextClass(
                       asset.status
                     )}`}
                   >
                     {asset.status}
                   </span>
                 </div>
-                <h2 className="mt-2 text-[20px] leading-6 font-medium tracking-[-0.01em] text-ink-primary">
+                <h2 className="mt-2 font-display text-[20px] leading-6 font-medium tracking-[-0.01em] text-ink-primary uppercase">
                   {asset.name}
                 </h2>
-                <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[12px] text-ink-muted tabular-nums">
+                <div className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-ink-muted tabular-nums">
                   <MapPin size={14} strokeWidth={1.5} />
                   <span>
                     {asset.state} · {asset.terrain} ·{" "}
@@ -196,23 +196,23 @@ export function AssetDetailsPanel({
                 type="button"
                 onClick={onClose}
                 aria-label="Close asset details"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-hairline bg-card text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
+                className="flex h-8 w-8 shrink-0 items-center justify-center border border-hairline bg-card text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
               >
                 <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
             {/* Drawer Body */}
-            <div className="flex-1 space-y-6 overflow-y-auto p-6">
+            <div className="flex-1 space-y-5 overflow-y-auto p-6">
               {/* Key Telemetry Grid */}
               <section aria-label="Asset telemetry metrics">
-                <div className="rounded-[12px] bg-card p-4 shadow-card">
-                  <p className="text-[13px] text-ink-secondary">
+                <div className="chamfer-card border border-hairline bg-card p-4">
+                  <p className="font-mono text-[11px] text-ink-secondary">
                     Daily production
                   </p>
                   <div className="mt-1.5 flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-[30px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
+                      <span className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-ink-primary tabular-nums">
                         {formatBpd(displayProduction)}
                       </span>
                       <span className="font-mono text-[12px] text-ink-muted">
@@ -220,7 +220,7 @@ export function AssetDetailsPanel({
                       </span>
                     </div>
                     <span
-                      className={`font-mono text-[12px] tabular-nums ${
+                      className={`font-mono text-[11px] tabular-nums ${
                         asset.productionDeltaPct >= 0
                           ? "text-positive"
                           : "text-negative"
@@ -232,35 +232,35 @@ export function AssetDetailsPanel({
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="rounded-[12px] bg-card p-4 shadow-card">
-                    <p className="text-[13px] text-ink-secondary">
+                  <div className="chamfer-card border border-hairline bg-card p-4">
+                    <p className="font-mono text-[11px] text-ink-secondary">
                       Gas utilization
                     </p>
-                    <p className="mt-1.5 font-mono text-[22px] leading-none font-medium text-accent tabular-nums">
+                    <p className="mt-1.5 font-display text-[24px] leading-none font-medium text-accent tabular-nums">
                       {formatPct(asset.gasUtilizationPct)}
                     </p>
-                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-raised">
+                    <div className="mt-3 h-1.5 w-full overflow-hidden bg-raised">
                       <div
-                        className="h-full rounded-full bg-accent transition-[width] duration-300"
+                        className="h-full bg-accent transition-[width] duration-300"
                         style={{ width: `${asset.gasUtilizationPct}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="rounded-[12px] bg-card p-4 shadow-card">
-                    <p className="text-[13px] text-ink-secondary">
+                  <div className="chamfer-card border border-hairline bg-card p-4">
+                    <p className="font-mono text-[11px] text-ink-secondary">
                       HSE incident-free
                     </p>
                     <div className="mt-1.5 flex items-baseline gap-1.5">
-                      <span className="font-mono text-[22px] leading-none font-medium text-ink-primary tabular-nums">
+                      <span className="font-display text-[24px] leading-none font-medium text-ink-primary tabular-nums">
                         {asset.hseIncidentFreeDays}
                       </span>
-                      <span className="font-mono text-[12px] text-ink-muted">
+                      <span className="font-mono text-[11px] text-ink-muted">
                         days
                       </span>
                     </div>
                     <p className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-positive">
-                      <span className="h-1.5 w-1.5 rounded-full bg-positive" />
+                      <span className="h-1.5 w-1.5 bg-positive" />
                       <span>Zero LTI recorded</span>
                     </p>
                   </div>
@@ -270,32 +270,32 @@ export function AssetDetailsPanel({
               {/* Consortium Ownership & Infrastructure */}
               <section
                 aria-label="Lease metadata"
-                className="rounded-[12px] bg-card p-4 shadow-card"
+                className="chamfer-card border border-hairline bg-card p-4"
               >
-                <h3 className="text-[14px] font-medium text-ink-primary">
+                <h3 className="font-display text-[14px] font-medium text-ink-primary uppercase">
                   Consortium assignment
                 </h3>
                 <dl className="mt-3 grid grid-cols-2 gap-y-3 text-[13px]">
                   <div>
-                    <dt className="text-ink-muted">Lead partner</dt>
+                    <dt className="font-mono text-[11px] text-ink-muted">Lead partner</dt>
                     <dd className="mt-0.5 font-medium text-ink-primary">
                       {asset.leadPartner}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-ink-muted">Lease area</dt>
+                    <dt className="font-mono text-[11px] text-ink-muted">Lease area</dt>
                     <dd className="mt-0.5 font-mono text-ink-primary tabular-nums">
                       {asset.areaSqKm} km²
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-ink-muted">Producing wells</dt>
+                    <dt className="font-mono text-[11px] text-ink-muted">Producing wells</dt>
                     <dd className="mt-0.5 font-mono text-ink-primary tabular-nums">
                       {asset.producingWells}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-ink-muted">Handover progress</dt>
+                    <dt className="font-mono text-[11px] text-ink-muted">Handover progress</dt>
                     <dd className="mt-0.5 font-mono text-ink-primary tabular-nums">
                       {asset.transitionProgressPct}%
                     </dd>
@@ -303,12 +303,12 @@ export function AssetDetailsPanel({
                 </dl>
 
                 <div className="mt-4 border-t border-hairline pt-3">
-                  <p className="text-[12px] text-ink-muted">Flow stations</p>
+                  <p className="font-mono text-[11px] text-ink-muted">Flow stations</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {asset.flowStations.map((station) => (
                       <li
                         key={station}
-                        className="rounded-[6px] border border-hairline bg-raised px-2 py-1 font-mono text-[11px] text-ink-secondary"
+                        className="border border-hairline bg-raised px-2 py-1 font-mono text-[11px] text-ink-secondary"
                       >
                         {station}
                       </li>
@@ -320,13 +320,13 @@ export function AssetDetailsPanel({
               {/* 4-Stage Handover Milestone Tracker */}
               <section
                 aria-label="Handover milestone tracker"
-                className="rounded-[12px] bg-card p-4 shadow-card"
+                className="chamfer-card border border-hairline bg-card p-4"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[14px] font-medium text-ink-primary">
+                  <h3 className="font-display text-[14px] font-medium text-ink-primary uppercase">
                     Handover milestones
                   </h3>
-                  <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+                  <span className="font-mono text-[11px] text-ink-muted tabular-nums">
                     {
                       asset.milestones.filter((m) => m.status === "Completed")
                         .length
@@ -335,11 +335,11 @@ export function AssetDetailsPanel({
                   </span>
                 </div>
 
-                <ol className="mt-4 space-y-3">
+                <ol className="mt-4 space-y-2.5">
                   {asset.milestones.map((milestone, idx) => (
                     <li
                       key={milestone.stage}
-                      className="flex items-start gap-3 rounded-[8px] border border-hairline bg-raised/50 p-3"
+                      className="flex items-start gap-3 border border-hairline bg-raised/50 p-3"
                     >
                       <div className="mt-0.5">
                         <MilestoneIcon status={milestone.status} />

@@ -13,17 +13,17 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       title={isLight ? "Dark mode" : "Light mode"}
-      className="flex h-8 items-center gap-1.5 rounded-[8px] border border-hairline bg-card/70 px-2.5 text-[12px] text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary active:scale-[0.98]"
+      className="flex h-8 items-center gap-1.5 border border-hairline bg-card px-2.5 font-mono text-[11px] text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary active:scale-[0.98]"
     >
       {isLight ? (
         <>
           <Moon size={14} strokeWidth={1.5} />
-          <span className="hidden sm:inline">Dark</span>
+          <span className="hidden sm:inline">DARK</span>
         </>
       ) : (
         <>
           <Sun size={14} strokeWidth={1.5} />
-          <span className="hidden sm:inline">Light</span>
+          <span className="hidden sm:inline">LIGHT</span>
         </>
       )}
     </button>
