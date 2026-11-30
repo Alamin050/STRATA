@@ -46,4 +46,34 @@ Most oil and gas monitoring tools look like legacy spreadsheets with a dark coat
 1. **Install dependencies**
 
    ```bash
-   pnpm install
+   npm install
+
+2.  **Run the development server**
+
+   
+     ```bash
+     npm run dev
+     
+3.  **Open the app**
+
+Visit http://localhost:3000 for the landing page, /login for the gatekeeper screen, or /dashboard for the telemetry command center.
+
+## Production Build & Vercel Deployment
+
+Verify there are zero TypeScript, lint, or bundling issues before pushing:
+
+Bash
+pnpm lint
+pnpm build
+
+To deploy on Vercel:
+
+1. Push the repository to GitHub.
+
+2. Import the project into Vercel (framework preset: Next.js).
+
+3. Keep the default build command (next build) and deploy.
+
+## Disclaimer
+
+This project was built as an independent engineering portfolio showcase using simulated/illustrative operational telemetry and transition data for demonstration purposes. It is not an official production system of Renaissance Africa Energy or its consortium partners.
