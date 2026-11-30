@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ease-out-craft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg-canvas: #141415;
+  --bg-panel: #0f0f10;
+  --bg-card: #19191b;
+  --bg-raised: #232325;
+  --hairline: rgba(237, 237, 237, 0.08);
+  --hairline-strong: rgba(237, 237, 237, 0.14);
+
+  --ink-primary: #ededed;
+  --ink-secondary: #a1a1a6;
+  --ink-muted: #85858b;
+
+  --accent: #f59e0b;
+  --positive: #4cc38a;
+  --negative: #e5484d;
+
+  /* Left + bottom directional card shadow (no outer grey border) */
+  --card-shadow: -3px 5px 14px rgba(0, 0, 0, 0.45), -1px 2px 4px rgba(0, 0, 0, 0.32);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+  /* Colored liquid glass nav bar (deep coastal slate-teal into warm amber hint) */
+  --nav-glass-bg: linear-gradient(
+    110deg,
+    rgba(16, 40, 50, 0.74) 0%,
+    rgba(21, 25, 31, 0.78) 58%,
+    rgba(46, 33, 18, 0.72) 100%
+  );
+  --nav-glass-border: rgba(255, 255, 255, 0.1);
+  --nav-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --nav-glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+
+  /* Survey map palette */
+  --map-sea: #0e0f11;
+  --map-land: #1b1b1f;
+  --map-coast: #3b3b44;
+  --map-river: #0e0f11;
+  --map-grid: rgba(237, 237, 237, 0.05);
+  --map-shelf: rgba(237, 237, 237, 0.08);
+  --map-trunkline: rgba(237, 237, 237, 0.15);
+  --map-region-text: rgba(237, 237, 237, 0.24);
+  --map-sea-text: rgba(237, 237, 237, 0.18);
+  --map-axis-text: rgba(237, 237, 237, 0.36);
+  --map-lease-fill: rgba(237, 237, 237, 0.02);
+  --map-lease-hover-fill: rgba(237, 237, 237, 0.05);
+  --map-lease-selected-fill: rgba(245, 158, 11, 0.11);
+  --map-lease-stroke: rgba(237, 237, 237, 0.09);
+  --map-lease-hover-stroke: rgba(237, 237, 237, 0.24);
+  --map-node-core-bg: #141415;
+  --map-tag-bg: #141415;
+  --map-tag-selected-bg: #232325;
+  --map-tag-border: rgba(237, 237, 237, 0.12);
+  --map-tag-text: #a1a1a6;
+  --map-tag-selected-text: #ededed;
+  --grid-backdrop-line: rgba(237, 237, 237, 0.03);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f2f4f6;
+  --bg-panel: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-raised: #eceff3;
+  --hairline: rgba(17, 24, 39, 0.08);
+  --hairline-strong: rgba(17, 24, 39, 0.16);
+
+  --ink-primary: #14171a;
+  --ink-secondary: #48505a;
+  --ink-muted: #646d78;
+
+  /* Darkened amber & emerald for >4.5:1 contrast on #ffffff and #f2f4f6 */
+  --accent: #b45309;
+  --positive: #15803d;
+  --negative: #dc2626;
+
+  /* Crisp neutral left + bottom directional card shadow */
+  --card-shadow: -3px 5px 14px rgba(15, 23, 42, 0.08), -1px 2px 4px rgba(15, 23, 42, 0.05);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* Colored liquid glass nav bar (frosted coastal aqua-slate into warm amber mist) */
+  --nav-glass-bg: linear-gradient(
+    110deg,
+    rgba(214, 236, 242, 0.78) 0%,
+    rgba(244, 247, 250, 0.82) 58%,
+    rgba(253, 237, 212, 0.78) 100%
+  );
+  --nav-glass-border: rgba(15, 23, 42, 0.09);
+  --nav-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --nav-glass-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+  /* Survey map palette — daylight nautical chart */
+  --map-sea: #e5ebf1;
+  --map-land: #f8f9fa;
+  --map-coast: #aeb8c4;
+  --map-river: #dbe3ec;
+  --map-grid: rgba(17, 24, 39, 0.055);
+  --map-shelf: rgba(17, 24, 39, 0.12);
+  --map-trunkline: rgba(17, 24, 39, 0.22);
+  --map-region-text: rgba(17, 24, 39, 0.34);
+  --map-sea-text: rgba(17, 24, 39, 0.28);
+  --map-axis-text: rgba(17, 24, 39, 0.48);
+  --map-lease-fill: rgba(17, 24, 39, 0.025);
+  --map-lease-hover-fill: rgba(17, 24, 39, 0.06);
+  --map-lease-selected-fill: rgba(180, 83, 9, 0.11);
+  --map-lease-stroke: rgba(17, 24, 39, 0.13);
+  --map-lease-hover-stroke: rgba(17, 24, 39, 0.3);
+  --map-node-core-bg: #ffffff;
+  --map-tag-bg: #ffffff;
+  --map-tag-selected-bg: #14171a;
+  --map-tag-border: rgba(17, 24, 39, 0.16);
+  --map-tag-text: #48505a;
+  --map-tag-selected-text: #ffffff;
+  --grid-backdrop-line: rgba(17, 24, 39, 0.045);
+}
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-panel: var(--bg-panel);
+  --color-card: var(--bg-card);
+  --color-raised: var(--bg-raised);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms var(--ease-out-craft), color 180ms var(--ease-out-craft);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-card {
+  box-shadow: var(--card-shadow), var(--card-highlight);
+}
+
+.nav-liquid-glass {
+  background: var(--nav-glass-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-bottom: 1px solid var(--nav-glass-border);
+  box-shadow: var(--nav-glass-highlight), var(--nav-glass-shadow);
+}
+
+/* Subtle survey grid for login backdrop */
+.survey-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-backdrop-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-backdrop-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes enterRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enterRise 300ms var(--ease-out-craft) both;
+}
